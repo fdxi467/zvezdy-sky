@@ -389,3 +389,117 @@ h1 {
         font-size: 22px;
     }
 }
+/* ===== Отзывы: список и форма ===== */
+.reviews-empty {
+    font-size: 14px;
+    color: #8c8c8c;
+    line-height: 1.6;
+}
+
+.review-author {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.review-text {
+    overflow-wrap: anywhere;
+}
+
+.review-date {
+    font-size: 12px;
+    font-weight: 400;
+    color: #595959;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field span {
+    font-size: 13px;
+    color: #a3a3a3;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    color: #ffffff;
+    background: #141414;
+    border: 1px solid #222222;
+    border-radius: 12px;
+    padding: 12px 14px;
+    resize: vertical;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: #525252;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.submit-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #050505;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.submit-btn:hover {
+    background: #e5e5e5;
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+}
+
+.submit-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.form-note {
+    font-size: 13px;
+    color: #8c8c8c;
+    line-height: 1.5;
+}
+
+.form-note.ok {
+    color: #d4d4d4;
+}
+
+.form-note.error {
+    color: #ff9b9b;
+}
