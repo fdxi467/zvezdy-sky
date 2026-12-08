@@ -119,22 +119,25 @@
             <h2>отзывы :</h2>
             <p class="lead">Что говорят участники и победители розыгрышей.</p>
 
-            <!-- ВАЖНО: замените тексты и имена ниже на реальные отзывы ваших подписчиков.
-                 Чтобы добавить ещё один, скопируйте блок <div class="review"> целиком. -->
-            <div class="reviews">
-                <div class="review">
-                    <p class="review-text">Выиграл(а) 50 звезд. Комментарий: "найс"</p>
-                    <div class="review-author">@zeneex</div>
-                </div>
-                <div class="review">
-                    <p class="review-text">Выиграл(а) подарок "Мишка". Комментарий: "хаххпаха наконец то".</p>
-                    <div class="review-author">@Romchik2601</div>
-                </div>
-                <div class="review">
-                    <p class="review-text">Выиграл(а) подарок "Праздничная коробка". Комментарий: отсутствует.</p>
-                    <div class="review-author">@As26a</div>
-                </div>
+            <div class="reviews" id="reviews-list" aria-live="polite">
+                <p class="reviews-empty">Загружаем отзывы…</p>
             </div>
+
+            <h3 class="sub-title">Оставить отзыв</h3>
+            <form class="review-form" id="review-form" novalidate>
+                <label class="field">
+                    <span>Ваше имя или @юзернейм</span>
+                    <input type="text" id="review-name" maxlength="40" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Ваш отзыв</span>
+                    <textarea id="review-text" rows="4" maxlength="500"></textarea>
+                </label>
+                <!-- Скрытое поле-ловушка для ботов. Не удаляйте -->
+                <input type="text" id="review-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="submit-btn" id="review-submit">Отправить</button>
+                <p class="form-note" id="review-status" role="status">Отзыв появится на сайте после проверки администратором.</p>
+            </form>
         </section>
 
         <!-- Переход в канал -->
@@ -259,7 +262,117 @@
         refreshStats();
         setInterval(refreshStats, 5 * 60 * 1000); // обновление раз в 5 минут
 
-        /* ===== Пепел ===== */
+        const REVIEWS_API = STATS_API ? STATS_API.replace(/\/+$/, '') + '/reviews' : '';
+        const reviewsList = document.getElementById('reviews-list');
+        const reviewForm = document.getElementById('review-form');
+        const reviewStatus = document.getElementById('review-status');
+        const reviewSubmit = document.getElementById('review-submit');
+
+        function setReviewStatus(text, type) {
+            reviewStatus.textContent = text;
+            reviewStatus.className = 'form-note' + (type ? ' ' + type : '');
+        }
+
+        function showReviewsMessage(text) {
+            reviewsList.textContent = '';
+            const p = document.createElement('p');
+            p.className = 'reviews-empty';
+            p.textContent = text;
+            reviewsList.appendChild(p);
+        }
+
+        function renderReviews(reviews) {
+            if (!reviews.length) {
+                showReviewsMessage('Пока отзывов нет. Станьте первым!');
+                return;
+            }
+            reviewsList.textContent = '';
+            reviews.forEach(r => {
+                const item = document.createElement('div');
+                item.className = 'review';
+
+                const text = document.createElement('p');
+                text.className = 'review-text';
+                text.textContent = r.text;
+
+                const author = document.createElement('div');
+                author.className = 'review-author';
+
+                const name = document.createElement('span');
+                name.textContent = r.name;
+
+                const date = document.createElement('span');
+                date.className = 'review-date';
+                date.textContent = new Date(r.ts).toLocaleDateString('ru-RU');
+
+                author.append(name, date);
+                item.append(text, author);
+                reviewsList.appendChild(item);
+            });
+        }
+
+        async function loadReviews() {
+            if (!REVIEWS_API) {
+                showReviewsMessage('Отзывы пока недоступны.');
+                return;
+            }
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(REVIEWS_API, { signal: controller.signal });
+                if (!res.ok) throw new Error('bad status');
+                const data = await res.json();
+                renderReviews(Array.isArray(data.reviews) ? data.reviews : []);
+            } catch (e) {
+                showReviewsMessage('Не удалось загрузить отзывы.');
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        reviewForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!REVIEWS_API) {
+                setReviewStatus('Отзывы пока недоступны.', 'error');
+                return;
+            }
+
+            const name = document.getElementById('review-name').value.trim();
+            const text = document.getElementById('review-text').value.trim();
+            const website = document.getElementById('review-website').value;
+
+            if (!name) {
+                setReviewStatus('Укажите имя или юзернейм.', 'error');
+                return;
+            }
+            if (text.length < 10) {
+                setReviewStatus('Напишите отзыв подлиннее (минимум 10 символов).', 'error');
+                return;
+            }
+
+            reviewSubmit.disabled = true;
+            setReviewStatus('Отправляем…');
+            try {
+                const res = await fetch(REVIEWS_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, text, website })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    reviewForm.reset();
+                    setReviewStatus('Спасибо! Отзыв отправлен и появится на сайте после проверки.', 'ok');
+                } else {
+                    setReviewStatus(data.error || 'Не удалось отправить отзыв. Попробуйте позже.', 'error');
+                }
+            } catch (err) {
+                setReviewStatus('Нет связи с сервером. Попробуйте позже.', 'error');
+            } finally {
+                reviewSubmit.disabled = false;
+            }
+        });
+
+        loadReviews();/* ===== Пепел ===== */
         const canvas = document.getElementById('ash-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
