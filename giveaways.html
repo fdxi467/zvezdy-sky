@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розыгрыши — Звезды SKY</title>
+    <meta name="description" content="Как проходят розыгрыши в «Звезды SKY»: анонс, участие, случайный выбор победителей и получение приза.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Превью ссылки (Telegram, соцсети, мессенджеры) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Звезды SKY">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Розыгрыши — Звезды SKY">
+    <meta property="og:description" content="Как проходят розыгрыши в «Звезды SKY»: анонс, участие, случайный выбор победителей и получение приза.">
+    <meta property="og:url" content="https://fdxi467.github.io/zvezdy-sky/giveaways.html">
+    <meta property="og:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Розыгрыши — Звезды SKY">
+    <meta name="twitter:description" content="Как проходят розыгрыши в «Звезды SKY»: анонс, участие, случайный выбор победителей и получение приза.">
+    <meta name="twitter:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Слой для летающего пепла -->
+    <canvas id="ash-canvas"></canvas>
+
+    <div class="container">
+        <!-- Шапка канала -->
+        <header class="header">
+            <div class="badge">PRIVATE ACCESS</div>
+            <div class="avatar">
+                <video src="avatar.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <h1>Звезды SKY</h1>
+            <p class="subtitle">Закрытое сообщество, эксклюзивные розыгрыши, подарки и привилегии для своих</p>
+        </header>
+
+        <!-- Переход в канал -->
+        <footer class="card cta-box">
+            <p class="cta-text">Вход в канал свободный.
+            Мы не запрашиваем пароли и не имеем доступа к вашему аккаунту.</p>
+
+            <a href="https://t.me/LogistickWorking" target="_blank" rel="noopener noreferrer" class="tg-button">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Войти в «Звезды SKY»
+            </a>
+        </footer>
+
+        <!-- Меню разделов -->
+        <nav class="tabs side-nav" aria-label="Разделы сайта">
+            <a class="tab" href="index.html">О канале</a>
+            <a class="tab active" href="giveaways.html" aria-current="page">Розыгрыши</a>
+            <a class="tab" href="reviews.html">Отзывы</a>
+        </nav>
+
+        <!-- Страница: Розыгрыши -->
+        <section class="card panel">
+            <h2>как проходят розыгрыши :</h2>
+            <p class="lead">Все розыгрыши проходят по одним и тем же правилам. Условия конкретного розыгрыша всегда указаны в посте с анонсом.</p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="icon-box">1</div>
+                    <div>
+                        <h3>Анонс</h3>
+                        <p>В канале выходит пост: что разыгрываем, сколько будет победителей и до какого времени идёт приём участников.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">2</div>
+                    <div>
+                        <h3>Участие</h3>
+                        <p>Нужно быть подписанным на канал и нажать кнопку «Участвовать» под постом. Больше никаких действий не требуется.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">3</div>
+                    <div>
+                        <h3>Выбор победителей</h3>
+                        <p>Победителей определяет Randomize Bot. Администраторы на результат не влияют.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">4</div>
+                    <div>
+                        <h3>Итоги</h3>
+                        <p>Список победителей публикуется в канале сразу после розыгрыша. Победителям просьба откликаться в комментариях под постом.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">5</div>
+                    <div>
+                        <h3>Получение приза</h3>
+                        <p>Победитель оставляет комментарий под постом. Приз отправляется в личные сообщения в течение нескольких минут после ответа администратора.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-title">Общие правила</h3>
+            <ul class="rules">
+                <li>Один человек — одно участие. Дополнительные аккаунты не допускаются.</li>
+                <li>Накрутка и использование ботов — дисквалификация без предупреждения.</li>
+                <li>Если победитель не ответил за 2 часа или не выполнил особые условия (указываются в посте), выбирается новый.</li>
+                <li>Если участник отписался от канала до подведения итогов, он выбывает из розыгрыша.</li>
+                <li>Мы никогда не просим пароли, коды из СМС и оплату за получение приза.</li>
+            </ul>
+        </section>
+
+        <!-- Статистика канала -->
+        <section class="card stats-card" aria-label="Статистика канала">
+            <h2>sky в цифрах :</h2>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" data-stat="subscribers">0</div>
+                    <div class="stat-label">подписчиков</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-stat="giveaways">0</div>
+                    <div class="stat-label">розыгрышей</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-stat="winners">0</div>
+                    <div class="stat-label">победителей</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Поддержка -->
+        <section class="card admins-card" aria-label="Поддержка">
+            <h2>поддержка :</h2>
+            <p class="lead">По вопросам розыгрышей, призов и сотрудничества пишите нам напрямую.</p>
+            <div class="admins">
+                <a class="admin-link" href="https://t.me/Sky_Logistick_agent" target="_blank" rel="noopener noreferrer">@Sky_Logistick_agent</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Липкая кнопка входа: появляется, когда верхний блок ушёл за экран -->
+    <a class="sticky-join" id="sticky-join" href="https://t.me/LogistickWorking" target="_blank" rel="noopener noreferrer">
+        Войти в «Звезды SKY»
+    </a>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            var bar = document.getElementById('sticky-join');
+            var top = document.querySelector('.cta-box');
+            if (!bar || !top) return;
+            if (!('IntersectionObserver' in window)) {
+                bar.classList.add('show');
+                return;
+            }
+            new IntersectionObserver(function (entries) {
+                var e = entries[0];
+                bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+            }).observe(top);
+        })();
+    </script>
+</body>
+</html>
