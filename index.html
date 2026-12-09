@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Отзывы — Звезды SKY</title>
-    <meta name="description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
+    <title>Звезды SKY — Привилегии и подарки</title>
+    <meta name="description" content="Закрытое сообщество, эксклюзивные розыгрыши, подарки и привилегии. Вход свободный, участие бесплатное.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,15 +13,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Звезды SKY">
     <meta property="og:locale" content="ru_RU">
-    <meta property="og:title" content="Отзывы — Звезды SKY">
-    <meta property="og:description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
-    <meta property="og:url" content="https://fdxi467.github.io/zvezdy-sky/reviews.html">
+    <meta property="og:title" content="Звезды SKY — Привилегии и подарки">
+    <meta property="og:description" content="Закрытое сообщество, эксклюзивные розыгрыши, подарки и привилегии. Вход свободный, участие бесплатное.">
+    <meta property="og:url" content="https://fdxi467.github.io/zvezdy-sky/">
     <meta property="og:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Отзывы — Звезды SKY">
-    <meta name="twitter:description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
+    <meta name="twitter:title" content="Звезды SKY — Привилегии и подарки">
+    <meta name="twitter:description" content="Закрытое сообщество, эксклюзивные розыгрыши, подарки и привилегии. Вход свободный, участие бесплатное.">
     <meta name="twitter:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
 
     <link rel="stylesheet" href="style.css">
@@ -57,35 +57,69 @@
 
         <!-- Меню разделов -->
         <nav class="tabs side-nav" aria-label="Разделы сайта">
-            <a class="tab" href="index.html">О канале</a>
+            <a class="tab active" href="index.html" aria-current="page">О канале</a>
             <a class="tab" href="giveaways.html">Розыгрыши</a>
-            <a class="tab active" href="reviews.html" aria-current="page">Отзывы</a>
+            <a class="tab" href="reviews.html">Отзывы</a>
         </nav>
 
-        <!-- Страница: Отзывы -->
+        <!-- Страница: О канале -->
         <section class="card panel">
-            <h2>отзывы :</h2>
-            <p class="lead">Что говорят участники и победители розыгрышей.</p>
+            <h2>что вас ждет в sky :</h2>
+            <p class="lead">Никакой воды и скама — только ценные призы, регулярные раздачи и эстетика высокого уровня.</p>
 
-            <div class="reviews" id="reviews-list" aria-live="polite">
-                <p class="reviews-empty">Загружаем отзывы…</p>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="icon-box">❖</div>
+                    <div>
+                        <h3>Ценные подарки</h3>
+                        <p>Регулярные розыгрыши Telegram-подарков и премиальных бонусов.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">♛</div>
+                    <div>
+                        <h3>Привилегии резидентов</h3>
+                        <p>Особые условия, контент и розыгрыши, доступные только подписчикам.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">✦</div>
+                    <div>
+                        <h3>Честные правила</h3>
+                        <p>Прозрачный выбор победителей и отправка призов без лишних условий и трат.</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <h3 class="sub-title">Оставить отзыв</h3>
-            <form class="review-form" id="review-form" novalidate>
-                <label class="field">
-                    <span>Ваше имя или @юзернейм</span>
-                    <input type="text" id="review-name" maxlength="40" autocomplete="off">
-                </label>
-                <label class="field">
-                    <span>Ваш отзыв</span>
-                    <textarea id="review-text" rows="4" maxlength="500"></textarea>
-                </label>
-                <!-- Скрытое поле-ловушка для ботов. Не удаляйте -->
-                <input type="text" id="review-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <button type="submit" class="submit-btn" id="review-submit">Отправить</button>
-                <p class="form-note" id="review-status" role="status">Отзыв появится на сайте после проверки администратором.</p>
-            </form>
+        <!-- Как это работает -->
+        <section class="card how-card" aria-label="Как это работает">
+            <h2>как это работает :</h2>
+            <p class="lead">Три простых шага. Подробные правила — на странице <a class="text-link" href="giveaways.html">«Розыгрыши»</a>.</p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="icon-box">1</div>
+                    <div>
+                        <h3>Подпишитесь</h3>
+                        <p>Нажмите «Войти» и вступите в канал. Это бесплатно.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">2</div>
+                    <div>
+                        <h3>Участвуйте</h3>
+                        <p>Следите за анонсами и нажимайте «Участвовать» под постом с розыгрышем.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box">3</div>
+                    <div>
+                        <h3>Получите приз</h3>
+                        <p>Победителей определяет Randomize Bot. Приз отправляем напрямую, никаких плат и переходов по ссылкам.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Статистика канала -->
@@ -104,6 +138,43 @@
                     <div class="stat-value" data-stat="winners">0</div>
                     <div class="stat-label">победителей</div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Частые вопросы -->
+        <section class="card faq-card" aria-label="Частые вопросы">
+            <h2>частые вопросы :</h2>
+
+            <div class="faq">
+                <details class="faq-item">
+                    <summary>Нужно ли платить за участие?</summary>
+                    <p>Нет. Вход в канал и участие в розыгрышах бесплатные. </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Безопасно ли это?</summary>
+                    <p>Да. Мы не запрашиваем пароли и коды из СМС и не имеем доступа к вашему аккаунту.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Что нужно для участия?</summary>
+                    <p>Быть подписанным на канал и нажать кнопку «Участвовать» под постом с розыгрышем. Больше ничего не требуется, если в посте не указаны особые условия.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Как выбираются победители?</summary>
+                    <p>Случайным выбором среди всех участников с помощью Randomize Bot. Администраторы на результат не влияют. Список победителей публикуется в канале сразу после розыгрыша.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Как и когда я получу приз?</summary>
+                    <p>Победитель пишет любой комментарий под постом, в течение 1 часа в личные сообщения ему пишет администратор (ВАЖНАЯ ПРОСЬБА НЕ ПЕРЕХОДИТЬ НИ ПО КАКИМ ССЫЛКАМ), после ответа приз отправляется в течение нескольких минут.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>К кому обратиться с вопросом?</summary>
+                    <p>Напишите в поддержку, контакт указан в самом низу страницы.</p>
+                </details>
             </div>
         </section>
 
