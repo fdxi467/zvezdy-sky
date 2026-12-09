@@ -3,12 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Звезды SKY — Привилегии и подарки</title>
+    <title>Отзывы — Звезды SKY</title>
+    <meta name="description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Превью ссылки (Telegram, соцсети, мессенджеры) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Звезды SKY">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Отзывы — Звезды SKY">
+    <meta property="og:description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
+    <meta property="og:url" content="https://fdxi467.github.io/zvezdy-sky/reviews.html">
+    <meta property="og:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Отзывы — Звезды SKY">
+    <meta name="twitter:description" content="Отзывы участников и победителей розыгрышей канала «Звезды SKY».">
+    <meta name="twitter:image" content="https://fdxi467.github.io/zvezdy-sky/og.jpg">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <!-- Слой для летающего пепла -->
     <canvas id="ash-canvas"></canvas>
@@ -24,98 +42,28 @@
             <p class="subtitle">Закрытое сообщество, эксклюзивные розыгрыши, подарки и привилегии для своих</p>
         </header>
 
-        <!-- Вкладки -->
-        <nav class="tabs" role="tablist" aria-label="Разделы сайта">
-            <button class="tab active" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">О канале</button>
-            <button class="tab" role="tab" id="tab-giveaways" aria-controls="panel-giveaways" aria-selected="false">Розыгрыши</button>
-            <button class="tab" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="false">Отзывы</button>
+        <!-- Переход в канал -->
+        <footer class="card cta-box">
+            <p class="cta-text">Вход в канал свободный.
+            Мы не запрашиваем пароли и не имеем доступа к вашему аккаунту.</p>
+
+            <a href="https://t.me/LogistickWorking" target="_blank" rel="noopener noreferrer" class="tg-button">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Войти в «Звезды SKY»
+            </a>
+        </footer>
+
+        <!-- Меню разделов -->
+        <nav class="tabs side-nav" aria-label="Разделы сайта">
+            <a class="tab" href="index.html">О канале</a>
+            <a class="tab" href="giveaways.html">Розыгрыши</a>
+            <a class="tab active" href="reviews.html" aria-current="page">Отзывы</a>
         </nav>
 
-        <!-- Вкладка: О канале -->
-        <section class="card panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about">
-            <h2>что вас ждет в sky :</h2>
-            <p class="lead">Никакого информационного шума — только ценные призы, закрытые раздачи и эстетика высокого уровня.</p>
-
-            <div class="features">
-                <div class="feature-item">
-                    <div class="icon-box">❖</div>
-                    <div>
-                        <h3>Ценные подарки</h3>
-                        <p>Регулярные розыгрыши Telegram-подарков и премиальных бонусов.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">♛</div>
-                    <div>
-                        <h3>Привилегии резидентов</h3>
-                        <p>Особые условия, закрытые дропы и розыгрыши, доступные только подписчикам.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">✦</div>
-                    <div>
-                        <h3>Честные правила</h3>
-                        <p>Прозрачный выбор победителей и отправка призов без лишних условий.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Вкладка: Как проходят розыгрыши -->
-        <section class="card panel" role="tabpanel" id="panel-giveaways" aria-labelledby="tab-giveaways" hidden>
-            <h2>как проходят розыгрыши :</h2>
-            <p class="lead">Все розыгрыши проходят по одним и тем же правилам. Условия конкретного розыгрыша всегда указаны в посте с анонсом.</p>
-
-            <div class="features">
-                <div class="feature-item">
-                    <div class="icon-box">1</div>
-                    <div>
-                        <h3>Анонс</h3>
-                        <p>В канале выходит пост: что разыгрываем, сколько будет победителей и до какого времени идёт приём участников.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">2</div>
-                    <div>
-                        <h3>Участие</h3>
-                        <p>Нужно быть подписанным на канал и нажать кнопку «Участвовать» под постом. Больше никаких действий не требуется.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">3</div>
-                    <div>
-                        <h3>Выбор победителей</h3>
-                        <p>Победителей определяет случайный выбор среди всех участников. Администраторы на результат не влияют.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">4</div>
-                    <div>
-                        <h3>Итоги</h3>
-                        <p>Список победителей публикуется в канале сразу после розыгрыша. Победителям просьба откликаться в комментариях под постом.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="icon-box">5</div>
-                    <div>
-                        <h3>Получение приза</h3>
-                        <p>Победитель отвечает администратору в течение 24 часов. Приз отправляется в течение 48 часов после ответа.</p>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="sub-title">Общие правила</h3>
-            <ul class="rules">
-                <li>Один человек — одно участие. Дополнительные аккаунты не допускаются.</li>
-                <li>Накрутка и использование ботов — дисквалификация без предупреждения.</li>
-                <li>Если победитель не ответил за 24 часов или не выполнил особые условия (указываются в посте), выбирается новый.</li>
-                <li>Если участник отписался от канала до подведения итогов, он выбывает из розыгрыша.</li>
-                <li>Мы никогда не просим пароли, коды из СМС и оплату за получение приза.</li>
-            </ul>
-        </section>
-
-        <!-- Вкладка: Отзывы -->
-        <section class="card panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+        <!-- Страница: Отзывы -->
+        <section class="card panel">
             <h2>отзывы :</h2>
             <p class="lead">Что говорят участники и победители розыгрышей.</p>
 
@@ -140,20 +88,6 @@
             </form>
         </section>
 
-        <!-- Переход в канал -->
-        <footer class="card cta-box">
-            <p class="cta-text">Вход в канал свободный.
-            Мы не запрашиваем пароли и не имеем доступа к вашему аккаунту.</p>
-
-            <!-- ЗАМЕНИТЕ https://t.me на ссылку вашего канала, например https://t.me/sky_channel -->
-            <a href="https://t.me/LogistickWorking" target="_blank" rel="noopener noreferrer" class="tg-button">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                </svg>
-                Войти в «Звезды SKY»
-            </a>
-        </footer>
-
         <!-- Статистика канала -->
         <section class="card stats-card" aria-label="Статистика канала">
             <h2>sky в цифрах :</h2>
@@ -173,7 +107,7 @@
             </div>
         </section>
 
-        <!-- Администраторы -->
+        <!-- Поддержка -->
         <section class="card admins-card" aria-label="Поддержка">
             <h2>поддержка :</h2>
             <p class="lead">По вопросам розыгрышей, призов и сотрудничества пишите нам напрямую.</p>
@@ -181,290 +115,28 @@
                 <a class="admin-link" href="https://t.me/Sky_Logistick_agent" target="_blank" rel="noopener noreferrer">@Sky_Logistick_agent</a>
             </div>
         </section>
+    </div>
 
+    <!-- Липкая кнопка входа: появляется, когда верхний блок ушёл за экран -->
+    <a class="sticky-join" id="sticky-join" href="https://t.me/LogistickWorking" target="_blank" rel="noopener noreferrer">
+        Войти в «Звезды SKY»
+    </a>
+
+    <script src="script.js"></script>
     <script>
-        /* ===== НАСТРОЙКИ СТАТИСТИКИ ===== */
-        // Адрес вашего воркера (см. инструкцию). Пока пусто — берутся числа ниже.
-        const STATS_API = 'https://calm-dream-ba71.deniskaliev38.workers.dev/';
-
-        // Запасные числа. Подписчики берутся из воркера, если он подключён.
-        // Розыгрыши и победителей Телеграм не отдаёт, их меняйте вручную.
-        const STATS = {
-            subscribers: 1000,
-            giveaways: 25,
-            winners: 37
-        };
-
-        /* ===== Вкладки ===== */
-        const tabs = document.querySelectorAll('.tab');
-        const panels = document.querySelectorAll('.panel');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => {
-                    t.classList.remove('active');
-                    t.setAttribute('aria-selected', 'false');
-                });
-                panels.forEach(p => p.hidden = true);
-
-                tab.classList.add('active');
-                tab.setAttribute('aria-selected', 'true');
-                document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
-            });
-        });
-
-        /* ===== Счётчики и автообновление ===== */
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        function animateStat(el, target) {
-            const from = Number(el.dataset.current || 0);
-            el.dataset.current = target;
-            if (reduceMotion || from === target) {
-                el.textContent = target.toLocaleString('ru-RU');
+        (function () {
+            var bar = document.getElementById('sticky-join');
+            var top = document.querySelector('.cta-box');
+            if (!bar || !top) return;
+            if (!('IntersectionObserver' in window)) {
+                bar.classList.add('show');
                 return;
             }
-            const duration = 1600;
-            const start = performance.now();
-            function step(now) {
-                const progress = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = Math.round(from + (target - from) * eased).toLocaleString('ru-RU');
-                if (progress < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-        }
-
-        async function loadSubscribers() {
-            if (!STATS_API) return;
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 4000);
-            try {
-                const res = await fetch(STATS_API, { signal: controller.signal });
-                if (!res.ok) return;
-                const data = await res.json();
-                if (Number.isFinite(data.subscribers)) {
-                    STATS.subscribers = data.subscribers;
-                }
-            } catch (e) {
-                // Если воркер недоступен, остаются прежние числа
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
-        async function refreshStats() {
-            await loadSubscribers();
-            document.querySelectorAll('[data-stat]').forEach(el => {
-                animateStat(el, STATS[el.dataset.stat] || 0);
-            });
-        }
-
-        refreshStats();
-        setInterval(refreshStats, 5 * 60 * 1000); // обновление раз в 5 минут
-
-        const REVIEWS_API = STATS_API ? STATS_API.replace(/\/+$/, '') + '/reviews' : '';
-        const reviewsList = document.getElementById('reviews-list');
-        const reviewForm = document.getElementById('review-form');
-        const reviewStatus = document.getElementById('review-status');
-        const reviewSubmit = document.getElementById('review-submit');
-
-        function setReviewStatus(text, type) {
-            reviewStatus.textContent = text;
-            reviewStatus.className = 'form-note' + (type ? ' ' + type : '');
-        }
-
-        function showReviewsMessage(text) {
-            reviewsList.textContent = '';
-            const p = document.createElement('p');
-            p.className = 'reviews-empty';
-            p.textContent = text;
-            reviewsList.appendChild(p);
-        }
-
-        function renderReviews(reviews) {
-            if (!reviews.length) {
-                showReviewsMessage('Пока отзывов нет. Станьте первым!');
-                return;
-            }
-            reviewsList.textContent = '';
-            reviews.forEach(r => {
-                const item = document.createElement('div');
-                item.className = 'review';
-
-                const text = document.createElement('p');
-                text.className = 'review-text';
-                text.textContent = r.text;
-
-                const author = document.createElement('div');
-                author.className = 'review-author';
-
-                const name = document.createElement('span');
-                name.textContent = r.name;
-
-                const date = document.createElement('span');
-                date.className = 'review-date';
-                date.textContent = new Date(r.ts).toLocaleDateString('ru-RU');
-
-                author.append(name, date);
-                item.append(text, author);
-                reviewsList.appendChild(item);
-            });
-        }
-
-        async function loadReviews() {
-            if (!REVIEWS_API) {
-                showReviewsMessage('Отзывы пока недоступны.');
-                return;
-            }
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 5000);
-            try {
-                const res = await fetch(REVIEWS_API, { signal: controller.signal });
-                if (!res.ok) throw new Error('bad status');
-                const data = await res.json();
-                renderReviews(Array.isArray(data.reviews) ? data.reviews : []);
-            } catch (e) {
-                showReviewsMessage('Не удалось загрузить отзывы.');
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
-        reviewForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!REVIEWS_API) {
-                setReviewStatus('Отзывы пока недоступны.', 'error');
-                return;
-            }
-
-            const name = document.getElementById('review-name').value.trim();
-            const text = document.getElementById('review-text').value.trim();
-            const website = document.getElementById('review-website').value;
-
-            if (!name) {
-                setReviewStatus('Укажите имя или юзернейм.', 'error');
-                return;
-            }
-            if (text.length < 10) {
-                setReviewStatus('Напишите отзыв подлиннее (минимум 10 символов).', 'error');
-                return;
-            }
-
-            reviewSubmit.disabled = true;
-            setReviewStatus('Отправляем…');
-            try {
-                const res = await fetch(REVIEWS_API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, text, website })
-                });
-                const data = await res.json().catch(() => ({}));
-                if (res.ok) {
-                    reviewForm.reset();
-                    setReviewStatus('Спасибо! Отзыв отправлен и появится на сайте после проверки.', 'ok');
-                } else {
-                    setReviewStatus(data.error || 'Не удалось отправить отзыв. Попробуйте позже.', 'error');
-                }
-            } catch (err) {
-                setReviewStatus('Нет связи с сервером. Попробуйте позже.', 'error');
-            } finally {
-                reviewSubmit.disabled = false;
-            }
-        });
-
-        loadReviews();/* ===== Пепел ===== */
-        const canvas = document.getElementById('ash-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class AshParticle {
-            constructor() {
-                this.reset(true);
-            }
-
-            // Выбираем позицию преимущественно по бокам экрана
-            getSideX() {
-                const isLeft = Math.random() < 0.5;
-                if (canvas.width > 768) {
-                    const sideWidth = (canvas.width - 580) / 2;
-                    return isLeft
-                        ? Math.random() * sideWidth
-                        : canvas.width - Math.random() * sideWidth;
-                } else {
-                    // На телефонах — ближе к левому и правому краям
-                    const edge = canvas.width * 0.22;
-                    return isLeft
-                        ? Math.random() * edge
-                        : canvas.width - Math.random() * edge;
-                }
-            }
-
-            reset(initial = false) {
-                this.x = this.getSideX();
-                this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
-                this.size = Math.random() * 3.5 + 1.5;
-                this.speedY = -(Math.random() * 0.7 + 0.35); // Плавный полет вверх
-                this.swaySpeed = Math.random() * 0.02 + 0.008;
-                this.swayAmplitude = Math.random() * 1.2 + 0.4;
-                this.angle = Math.random() * Math.PI * 2;
-                this.rotation = Math.random() * Math.PI * 2;
-                this.rotationSpeed = (Math.random() - 0.5) * 0.03;
-                this.opacity = Math.random() * 0.55 + 0.2;
-                this.stretch = Math.random() * 0.5 + 0.5; // Форма хлопья пепла
-            }
-
-            update() {
-                this.y += this.speedY;
-                this.angle += this.swaySpeed;
-                this.x += Math.sin(this.angle) * this.swayAmplitude;
-                this.rotation += this.rotationSpeed;
-
-                if (this.y < -20) {
-                    this.reset();
-                }
-            }
-
-            draw() {
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.rotation);
-                ctx.beginPath();
-                // Рисуем вытянутую частицу пепла
-                ctx.ellipse(0, 0, this.size, this.size * this.stretch, 0, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-                ctx.shadowBlur = 8; // Мягкое свечение в стиле TG-стикеров
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = window.innerWidth > 768 ? 55 : 28;
-            for (let i = 0; i < count; i++) {
-                particles.push(new AshParticle());
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animate);
-        }
-
-        initParticles();
-        animate();
+            new IntersectionObserver(function (entries) {
+                var e = entries[0];
+                bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+            }).observe(top);
+        })();
     </script>
 </body>
 </html>
